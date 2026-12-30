@@ -3,7 +3,7 @@
 # Usage: bash Scripts/make-app.sh [--universal] [--install]
 #   --universal  make one app for both Apple silicon and Intel, as the downloads are
 #   --install    copy the result to /Applications and open it
-# Each new build has a new signature, so macOS asks for Accessibility again after an install.
+# Each new build has a new signature, so macOS asks for its permission again after an install.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

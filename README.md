@@ -34,8 +34,8 @@ Fixing a sentence with an AI assistant usually means copying it, switching to an
 ## Set up
 
 <p align="center">
-  <a href="docs/videos/setup.mp4"><img src="docs/videos/setup.gif" width="800" alt="Animation: WritePeek is built and installed in Terminal, added under System and App Protection Override with Chat set to Always, and turned on in the chat app"></a><br>
-  <sub>The steps below on macOS 27.3, with System Settings simplified. Click to open the full video.</sub>
+  <a href="docs/videos/setup.mp4"><img src="docs/videos/setup.gif" width="800" alt="Animation: WritePeek is installed in two ways, first as a download and then built from source in Terminal. It is added under System and App Protection Override with Chat set to Always, and turned on in the chat app"></a><br>
+  <sub>Both ways to install, on macOS 27.3, with the screens simplified. Click to open the full video.</sub>
 </p>
 
 ### 1. Get Claude Code
@@ -46,7 +46,24 @@ Install [Claude Code](https://claude.com/claude-code) and sign in. This should p
 claude -p "Say hello"
 ```
 
-### 2. Build and install WritePeek
+### 2. Install WritePeek
+
+Download it or build it yourself. You get the same app either way.
+
+#### Download
+
+For macOS 14 or later, on Apple silicon and Intel.
+
+1. Get **WritePeek.zip** from the [latest release](https://github.com/masudurHimel/WritePeek/releases/latest) and double-click it to unzip it.
+2. Move **WritePeek** to your **Applications** folder and open it.
+3. macOS blocks it the first time. Press **Done**.
+4. Open **System Settings → Privacy & Security**, scroll down to **Security** and press **Open Anyway**. The button is there for about an hour after you tried to open the app.
+5. Confirm that you want to open it, with your Mac password if macOS asks for it.
+
+> [!NOTE]
+> macOS blocks it because the app isn't [notarized](https://support.apple.com/en-us/102445): Apple hasn't checked it, which takes a paid developer account. GitHub builds each download from the code in this repository. If you would rather not make an exception for it, build it yourself.
+
+#### Build from source
 
 You need the Xcode Command Line Tools (`xcode-select --install`). Nothing else is downloaded.
 
@@ -56,7 +73,7 @@ cd WritePeek
 bash Scripts/make-app.sh --install
 ```
 
-This builds the app, copies it to `/Applications` and opens it.
+This builds the app, copies it to `/Applications` and opens it. macOS doesn't block it, because it was made on your own Mac.
 
 ### 3. Let it into the apps you write in
 
@@ -89,7 +106,7 @@ Select some text in the app and press <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>C</kbd>
 Press **Turn on**. You can also do this under **Settings → Apps**.
 
 > [!NOTE]
-> The app is signed on your own Mac, so macOS treats every new build as a new app. After an update, remove WritePeek from the list in step 3 and add it again.
+> WritePeek has no Apple developer signature, so macOS treats every new version as a new app, whether you downloaded it or built it. After an update, remove WritePeek from the list in step 3 and add it again. A new download also needs **Open Anyway** again.
 
 ## Use it
 
@@ -208,6 +225,7 @@ sequenceDiagram
 
 | What you see | What to do |
 | --- | --- |
+| macOS says WritePeek was not opened | Press **Done**, then **Open Anyway** under **System Settings → Privacy & Security**. See [Download](#download) |
 | No buttons | Press the hotkey. WritePeek then says what is wrong: paused, off in this app, or blocked by macOS |
 | "macOS isn't letting WritePeek into …" | Press **Allow**, then set that app to **Always** under **Choose Apps** |
 | It stopped working after an update | Remove WritePeek from the macOS permission list and add it again |
@@ -225,6 +243,7 @@ sequenceDiagram
 swift test                            # unit tests
 bash Scripts/make-app.sh              # build build/WritePeek.app
 bash Scripts/make-app.sh --install    # also install and open it
+bash Scripts/make-app.sh --universal  # for Apple silicon and Intel; needs Xcode
 bash Scripts/make-screenshots.sh      # redraw the pictures on this page
 ```
 
@@ -238,6 +257,13 @@ SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk swift test
 ```
 
 Without that SDK, install Xcode.
+
+</details>
+
+<details>
+<summary>Publishing a new version</summary>
+
+Change the number in `VERSION` and merge to `master`. GitHub Actions then runs the tests, builds the app for Apple silicon and Intel, and publishes `WritePeek.zip` on the [Releases page](https://github.com/masudurHimel/WritePeek/releases). A merge that leaves `VERSION` alone publishes nothing new. On a pull request it only builds and checks the app, and keeps the zip with that run.
 
 </details>
 
@@ -279,6 +305,7 @@ Sources/WritePeek/
 Resources/              App info, icon and the Polish instructions
 Scripts/                Build, icon and pictures
 Tests/                  Unit tests
+.github/workflows/      Builds the app and publishes the download
 ```
 
 </details>
