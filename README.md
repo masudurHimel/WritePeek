@@ -16,8 +16,12 @@
   </picture>
 </p>
 
-
 Fixing a sentence with an AI assistant usually means copying it, switching to another window, pasting, asking, copying the answer and going back. WritePeek does it where you are writing.
+
+<p align="center">
+  <a href="docs/videos/how-it-works.mp4"><img src="docs/videos/how-it-works.gif" width="800" alt="Animation: a message is typed in a chat app and selected, Polish is pressed, WritePeek shows Thinking and then the polished text, and Replace puts it back in the message"></a><br>
+  <sub>Click the animation to open the full video.</sub>
+</p>
 
 - **No API key.** It runs the `claude` command that is already on your Mac, with your own sign-in.
 - **Out of the way.** One menu bar icon, no Dock icon. The buttons appear only for selected text.
@@ -28,6 +32,11 @@ Fixing a sentence with an AI assistant usually means copying it, switching to an
 **On this page:** [Set up](#set-up) · [Use it](#use-it) · [Settings](#settings) · [Privacy and safety](#privacy-and-safety) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
 ## Set up
+
+<p align="center">
+  <a href="docs/videos/setup.mp4"><img src="docs/videos/setup.gif" width="800" alt="Animation: WritePeek is built and installed in Terminal, added under System and App Protection Override with Chat set to Always, and turned on in the chat app"></a><br>
+  <sub>The steps below on macOS 27.3, with System Settings simplified. Click to open the full video.</sub>
+</p>
 
 ### 1. Get Claude Code
 
