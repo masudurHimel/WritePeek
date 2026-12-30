@@ -1,0 +1,90 @@
+# Builds the WritePeek download.
+# A pull request only builds and checks it. A push to master also publishes it on the
+# Releases page, once for each number in the VERSION file.
+name: Release
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.zip.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test
+        run: swift test
+      - name: Build for Apple silicon and Intel
+        run: bash Scripts/make-app.sh --universal
+      - name: Zip
+        id: zip
+        run: |
+          ditto -c -k --keepParent build/WritePeek.app WritePeek.zip
+          echo "version=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: WritePeek
+          path: WritePeek.zip
+          if-no-files-found: error
+
+  # Unpacks the zip on another Mac, as someone who downloads it would, and starts the app.
+  check:
+    needs: build
+    strategy:
+      matrix:
+        os: [macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: WritePeek
+      - name: Check the zip
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          ditto -x -k WritePeek.zip .
+          codesign --verify --deep --strict --verbose=2 WritePeek.app
+          lipo WritePeek.app/Contents/MacOS/WritePeek -verify_arch arm64 x86_64
+          test "$(plutil -extract CFBundleShortVersionString raw WritePeek.app/Contents/Info.plist)" = "$VERSION"
+      - name: Start the app
+        run: |
+          uname -m
+          WritePeek.app/Contents/MacOS/WritePeek &
+          app=$!
+          sleep 8
+          kill -0 "$app" # fails if the app has already quit
+          kill "$app"
+
+  publish:
+    if: github.event_name == 'push'
+    needs: [build, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: WritePeek
+      - name: Publish, unless this version is already out
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ needs.build.outputs.version }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already published. Change VERSION to publish a new one."
+            exit 0
+          fi
+          gh release create "$TAG" WritePeek.zip --target "$GITHUB_SHA" --title "WritePeek ${TAG#v}" --notes "Unzip **WritePeek.zip**, move WritePeek to Applications and follow [Set up](https://github.com/$GH_REPO#set-up). For macOS 14 or later, on Apple silicon and Intel."
