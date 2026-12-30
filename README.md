@@ -16,6 +16,7 @@
   </picture>
 </p>
 
+
 Fixing a sentence with an AI assistant usually means copying it, switching to another window, pasting, asking, copying the answer and going back. WritePeek does it where you are writing.
 
 - **No API key.** It runs the `claude` command that is already on your Mac, with your own sign-in.
