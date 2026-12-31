@@ -59,6 +59,11 @@ final class AppSettings: ObservableObject {
     @Published var model = ClaudeModel.haiku { didSet { save(model.rawValue, "model") } }
     @Published var shortcut = Shortcut.standard { didSet { save(try? JSONEncoder().encode(shortcut), "shortcut") } }
     @Published var apps = AppRules() { didSet { save(try? JSONEncoder().encode(apps), "apps") } }
+    @Published var checksForUpdates = false { didSet { save(checksForUpdates, "checksForUpdates") } }
+    var lastUpdateCheck: Date? {
+        get { store.object(forKey: "lastUpdateCheck") as? Date }
+        set { save(newValue, "lastUpdateCheck") }
+    }
     /// nil means the instructions that come with the app.
     @Published var polishRules: String? { didSet { save(polishRules, "polishRules") } }
     @Published var rephraseRules: String? { didSet { save(rephraseRules, "rephraseRules") } }
@@ -71,6 +76,7 @@ final class AppSettings: ObservableObject {
         model = store.string(forKey: "model").flatMap(ClaudeModel.init) ?? .haiku
         if let data = store.data(forKey: "shortcut"), let value = try? JSONDecoder().decode(Shortcut.self, from: data) { shortcut = value }
         if let data = store.data(forKey: "apps"), let value = try? JSONDecoder().decode(AppRules.self, from: data) { apps = value }
+        checksForUpdates = store.bool(forKey: "checksForUpdates")
         polishRules = store.string(forKey: "polishRules")
         rephraseRules = store.string(forKey: "rephraseRules")
         loading = false

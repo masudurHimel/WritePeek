@@ -6,6 +6,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = AppSettings()
     private let model = SettingsModel()
+    private lazy var updates = UpdateModel(settings: settings)
     private var coordinator: Coordinator!
     private var menuBar: MenuBar!
     private var window: NSWindow?
@@ -14,7 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         coordinator = Coordinator(settings: settings)
         coordinator.openSettings = { [weak self] in self?.showSettings($0) }
-        menuBar = MenuBar(settings: settings, coordinator: coordinator) { [weak self] in self?.showSettings($0) }
+        menuBar = MenuBar(settings: settings, coordinator: coordinator, updates: updates) { [weak self] in self?.showSettings($0) }
         settings.objectWillChange.merge(with: coordinator.objectWillChange).receive(on: DispatchQueue.main)
             .sink { [weak self] in self?.menuBar.refresh() }.store(in: &bag)
         NSApp.mainMenu = menu()
@@ -40,7 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if window == nil {
             let next = NSWindow(contentRect: NSRect(origin: .zero, size: SettingsView.size), styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
             next.title = "WritePeek"
-            next.contentView = NSHostingView(rootView: SettingsView(model: model, settings: settings, coordinator: coordinator))
+            next.contentView = NSHostingView(rootView: SettingsView(model: model, settings: settings, coordinator: coordinator, updates: updates))
             next.isReleasedWhenClosed = false
             next.collectionBehavior = [.moveToActiveSpace] // comes to the desktop the person is on
             next.center()

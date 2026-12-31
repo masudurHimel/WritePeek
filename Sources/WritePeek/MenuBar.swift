@@ -1,16 +1,18 @@
 import AppKit
 
-/// WritePeek's place in the menu bar: pause, switch off in the app in front, Settings, Quit.
+/// WritePeek's place in the menu bar: pause, switch off in the app in front, a new version, Settings, Quit.
 @MainActor
 final class MenuBar: NSObject, NSMenuDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let settings: AppSettings
     private let coordinator: Coordinator
+    private let updates: UpdateModel
     private let openSettings: (SettingsTab?) -> Void
 
-    init(settings: AppSettings, coordinator: Coordinator, openSettings: @escaping (SettingsTab?) -> Void) {
+    init(settings: AppSettings, coordinator: Coordinator, updates: UpdateModel, openSettings: @escaping (SettingsTab?) -> Void) {
         self.settings = settings
         self.coordinator = coordinator
+        self.updates = updates
         self.openSettings = openSettings
         super.init()
         item.button?.image = Self.nib
@@ -37,6 +39,7 @@ final class MenuBar: NSObject, NSMenuDelegate {
             }
         }
         menu.addItem(.separator())
+        if let version = updates.availableVersion { add(menu, "Get WritePeek \(version)…", #selector(getUpdate)) }
         add(menu, "Settings…", #selector(showSettings), ",")
         add(menu, "Quit WritePeek", #selector(quit), "q")
     }
@@ -51,6 +54,7 @@ final class MenuBar: NSObject, NSMenuDelegate {
 
     @objc private func finishSetup() { openSettings(.permissions) }
     @objc private func allow() { coordinator.askForTrust() }
+    @objc private func getUpdate() { updates.openReleasePage() }
     @objc private func togglePause() { settings.paused.toggle() }
     @objc private func showSettings() { openSettings(nil) }
     @objc private func quit() { NSApp.terminate(nil) }

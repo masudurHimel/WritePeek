@@ -194,7 +194,7 @@ enum SelfTest {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let name = "app.writepeek.pictures", store = UserDefaults(suiteName: name) ?? .standard
         store.removePersistentDomain(forName: name)
-        let settings = AppSettings(store: store), coordinator = Coordinator(settings: settings), model = SettingsModel()
+        let settings = AppSettings(store: store), coordinator = Coordinator(settings: settings), model = SettingsModel(), updates = UpdateModel(settings: settings)
         // Only apps that every Mac has, so that nobody's own apps end up in a picture.
         let sample = ["com.apple.iCal", "com.apple.mail", "com.apple.MobileSMS", "com.apple.Notes", "com.apple.reminders", "com.apple.TextEdit"]
         model.apps = InstalledApp.all().filter { sample.contains($0.id) }
@@ -224,10 +224,10 @@ enum SelfTest {
         coordinator.pose(.working); scene("thinking")
         coordinator.pose(.result, output: answer, finished: true, selection: selection); scene("result")
         coordinator.pose(.notice("WritePeek is off in Messages", action: "Turn on")); scene("notice")
-        for tab in SettingsTab.allCases where tab != .permissions { // that one differs between versions of macOS
+        for tab in SettingsTab.allCases where tab != .permissions && tab != .updates { // these differ between versions of macOS and of WritePeek
             coordinator.pose(.hidden)
             model.tab = tab
-            draw("settings-\(tab.rawValue.lowercased())", SettingsView(model: model, settings: settings, coordinator: coordinator).clipShape(RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Look.line)))
+            draw("settings-\(tab.rawValue.lowercased())", SettingsView(model: model, settings: settings, coordinator: coordinator, updates: updates).clipShape(RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Look.line)))
         }
         store.removePersistentDomain(forName: name)
         exit(0)

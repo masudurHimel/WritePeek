@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-enum SettingsTab: String, CaseIterable { case general = "General", apps = "Apps", writing = "Writing", permissions = "Permissions" }
+enum SettingsTab: String, CaseIterable { case general = "General", apps = "Apps", writing = "Writing", permissions = "Permissions", updates = "Updates" }
 
 struct InstalledApp: Identifiable, Equatable {
     let id: String // bundle identifier
@@ -69,6 +69,7 @@ struct SettingsView: View {
     @ObservedObject var model: SettingsModel
     @ObservedObject var settings: AppSettings
     @ObservedObject var coordinator: Coordinator
+    @ObservedObject var updates: UpdateModel
     @State private var query = ""
 
     var body: some View {
@@ -82,6 +83,7 @@ struct SettingsView: View {
                 case .apps: apps
                 case .writing: writing
                 case .permissions: permissions
+                case .updates: updateChecks
                 }
             }
             .padding(EdgeInsets(top: 22, leading: 26, bottom: 20, trailing: 26)).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -223,6 +225,21 @@ struct SettingsView: View {
                     .buttonStyle(FilledButton(filled: false)).disabled(coordinator.trying || ClaudeRunner.locate() == nil)
             }
             row("What goes to Claude", "Only the text you selected, and only after you press Polish or Rephrase.", line: false) { EmptyView() }
+        }
+    }
+
+    // MARK: Updates
+
+    private var updateChecks: some View {
+        VStack(spacing: 0) {
+            row("WritePeek", updates.status) {
+                if updates.availableVersion != nil { Button("Get the update") { updates.openReleasePage() }.buttonStyle(FilledButton()) }
+                else { Button("Check now") { Task { await updates.checkNow() } }.buttonStyle(FilledButton(filled: false)).disabled(updates.isChecking) }
+            }
+            row("Check once a day", "Asks GitHub for the latest version number. Nothing about you or your text is sent.") {
+                Toggle("Check once a day", isOn: $settings.checksForUpdates).toggleStyle(.switch).labelsHidden()
+            }
+            row("Installing an update", "You download it from the release page. Then remove WritePeek from the macOS permission list and add it again.", line: false) { EmptyView() }
         }
     }
 }
