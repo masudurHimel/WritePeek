@@ -29,7 +29,7 @@ Fixing a sentence with an AI assistant usually means copying it, switching to an
 - **Your rules.** Edit the instructions behind Polish and Rephrase, and pick Haiku, Sonnet or Opus.
 - **Native.** Swift and SwiftUI, light and dark mode, no third-party code.
 
-**On this page:** [Set up](#set-up) · [Use it](#use-it) · [Settings](#settings) · [Privacy and safety](#privacy-and-safety) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting) · [Development](#development)
+**On this page:** [Set up](#set-up) · [Use it](#use-it) · [Settings](#settings) · [Update](#update) · [Privacy and safety](#privacy-and-safety) · [How it works](#how-it-works) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
 ## Set up
 
@@ -104,9 +104,6 @@ Select some text in the app and press <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>C</kbd>
 </p>
 
 Press **Turn on**. You can also do this under **Settings → Apps**.
-
-> [!NOTE]
-> WritePeek has no Apple developer signature, so macOS treats every new version as a new app, whether you downloaded it or built it. After an update, remove WritePeek from the list in step 3 and add it again. A new download also needs **Open Anyway** again.
 
 ## Use it
 
@@ -184,6 +181,28 @@ Click the pen to pause WritePeek, turn it on or off in the app in front, open Se
   </picture>
 </p>
 
+## Update
+
+Open **Settings → Updates** and press **Check now**, or turn on **Check once a day**. When there is a new version, it is also in the menu of the pen icon. WritePeek doesn't install it for you:
+
+1. Press **Get the update**, then download **WritePeek.zip** from the page that opens and double-click it to unzip it.
+2. Quit WritePeek from its menu bar icon.
+3. Move the new **WritePeek** to your **Applications** folder, choose **Replace**, and open it.
+4. macOS blocks it, as it did the first time. Press **Done**, then **Open Anyway** under **System Settings → Privacy & Security**.
+5. Remove WritePeek from the macOS permission list and add it again, as in [step 3 of the setup](#3-let-it-into-the-apps-you-write-in).
+
+Your settings stay as they were.
+
+If you built it from source, run this in the `WritePeek` folder instead, then do step 5:
+
+```bash
+git pull
+bash Scripts/make-app.sh --install
+```
+
+> [!NOTE]
+> Steps 4 and 5 come back with every update because WritePeek has no Apple developer signature, so macOS treats each new version as a new app.
+
 ## Privacy and safety
 
 **Your text goes to Claude only after you press Polish or Rephrase.** Selecting text sends nothing.
@@ -230,7 +249,7 @@ sequenceDiagram
 | macOS says WritePeek was not opened | Press **Done**, then **Open Anyway** under **System Settings → Privacy & Security**. See [Download](#download) |
 | No buttons | Press the hotkey. WritePeek then says what is wrong: paused, off in this app, or blocked by macOS |
 | "macOS isn't letting WritePeek into …" | Press **Allow**, then set that app to **Always** under **Choose Apps** |
-| It stopped working after an update | Remove WritePeek from the macOS permission list and add it again |
+| It stopped working after an update | Remove WritePeek from the macOS permission list and add it again. See [Update](#update) |
 | "Select some text first" | The app didn't hand over its selection. Select the text again and press the hotkey |
 | Nothing comes back from Claude | Open **Settings → Permissions** and press **Test** next to Claude. It shows the error |
 | Another app uses the same hotkey | Choose other keys under **Settings → General** |
