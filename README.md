@@ -190,7 +190,7 @@ Click the pen to pause WritePeek, turn it on or off in the app in front, open Se
 
 - **What is sent:** the selected text and your instructions, through your own Claude Code account. **Try again** also sends up to three versions you have already seen. Anthropic handles it under the terms of your account.
 - **What is kept:** nothing. WritePeek doesn't store your text or write it to a log, and it tells Claude Code not to save the session.
-- **No analytics, no accounts, no server of its own.**
+- **WritePeek makes no network calls of its own.** Only the `claude` command that it runs on your Mac goes online. The command starts when the buttons appear, but gets no text until you press one. There are no analytics, no accounts and no WritePeek server.
 - **Password fields are skipped.** While one is active, WritePeek reads nothing and pastes nothing.
 - **Selected text is never treated as an instruction.** It is marked as data to rewrite, and Claude runs without tools, so it can't open files or run commands.
 - **It checks before pasting.** If the selection has changed or another app is in front, it leaves your text alone and offers **Copy** instead.
