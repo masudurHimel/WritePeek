@@ -151,7 +151,7 @@ If you chose **Always** and the buttons came up by themselves, press the hotkey 
 
 ### The menu bar icon
 
-Click the pen to pause WritePeek, turn it on or off in the app in front, open Settings, or quit.
+Click the pen to pause WritePeek, turn it on or off in the app in front, open Settings, or quit. When a check has found a new version, the menu also has a link to it.
 
 ## Settings
 
@@ -170,7 +170,7 @@ Click the pen to pause WritePeek, turn it on or off in the app in front, open Se
 | After I press a button | Show the result first, or replace the text right away |
 | Pause WritePeek | No buttons until you turn it off |
 
-**Apps** lists what is installed, and everything starts switched off. **Writing** holds the instructions for each button, and **Reset** brings back the original ones.
+**Apps** lists what is installed, and everything starts switched off. **Writing** holds the instructions for each button, and **Reset** brings back the original ones. **Updates** has a **Check now** button and a switch to check once a day, which is off until you turn it on.
 
 <p align="center">
   <picture>
@@ -190,7 +190,8 @@ Click the pen to pause WritePeek, turn it on or off in the app in front, open Se
 
 - **What is sent:** the selected text and your instructions, through your own Claude Code account. **Try again** also sends up to three versions you have already seen. Anthropic handles it under the terms of your account.
 - **What is kept:** nothing. WritePeek doesn't store your text or write it to a log, and it tells Claude Code not to save the session.
-- **WritePeek makes no network calls of its own.** Only the `claude` command that it runs on your Mac goes online. The command starts when the buttons appear, but gets no text until you press one. There are no analytics, no accounts and no WritePeek server.
+- **WritePeek makes no network calls of its own, except to check for updates.** Everything else goes through the `claude` command that it runs on your Mac. The command starts when the buttons appear, but gets no text until you press one. There are no analytics, no accounts and no WritePeek server.
+- **The update check is yours to start.** It runs when you press **Check now**, or once a day if you turn that on. It asks GitHub for the address of the latest release and sends nothing about you or your text, though GitHub sees your IP address, as with any visit. Nothing is downloaded or installed: the button opens the release page in your browser. All of that code is in [Updates.swift](Sources/WritePeek/Updates.swift).
 - **Password fields are skipped.** While one is active, WritePeek reads nothing and pastes nothing.
 - **Selected text is never treated as an instruction.** It is marked as data to rewrite, and Claude runs without tools, so it can't open files or run commands.
 - **It checks before pasting.** If the selection has changed or another app is in front, it leaves your text alone and offers **Copy** instead.
@@ -302,6 +303,7 @@ Sources/WritePeek/
   SettingsView.swift    The Settings screens
   AppSettings.swift     What is remembered
   MenuBar.swift         The menu bar icon and its menu
+  Updates.swift         The update check, the only network code
   SelfTest.swift        The real-Mac check and the pictures
 Resources/              App info, icon and the Polish instructions
 Scripts/                Build, icon and pictures
