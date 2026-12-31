@@ -52,7 +52,8 @@ final class AppSettings: ObservableObject {
     private let store: UserDefaults
     private var loading = true
 
-    @Published var always = true { didSet { save(always, "always") } }
+    /// Off: the buttons come only with the hotkey.
+    @Published var always = false { didSet { save(always, "always") } }
     @Published var showFirst = true { didSet { save(showFirst, "showFirst") } }
     @Published var paused = false { didSet { save(paused, "paused") } }
     @Published var model = ClaudeModel.haiku { didSet { save(model.rawValue, "model") } }
@@ -64,7 +65,7 @@ final class AppSettings: ObservableObject {
 
     init(store: UserDefaults = .standard) {
         self.store = store
-        always = store.object(forKey: "always") as? Bool ?? true
+        always = store.object(forKey: "always") as? Bool ?? false
         showFirst = store.object(forKey: "showFirst") as? Bool ?? true
         paused = store.bool(forKey: "paused")
         model = store.string(forKey: "model").flatMap(ClaudeModel.init) ?? .haiku
