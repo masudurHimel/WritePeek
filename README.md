@@ -19,12 +19,12 @@
 Fixing a sentence with an AI assistant usually means copying it, switching to another window, pasting, asking, copying the answer and going back. WritePeek does it where you are writing.
 
 <p align="center">
-  <a href="docs/videos/how-it-works.mp4"><img src="docs/videos/how-it-works.gif" width="800" alt="Animation: a message is typed in a chat app and selected, Polish is pressed, WritePeek shows Thinking and then the polished text, and Replace puts it back in the message"></a><br>
+  <a href="docs/videos/how-it-works.mp4"><img src="docs/videos/how-it-works.gif" width="800" alt="Animation: a message is typed in a chat app and selected, the hotkey Shift Command C brings the buttons, Polish is pressed, WritePeek shows Thinking and then the polished text, and Replace puts it back in the message"></a><br>
   <sub>Click the animation to open the full video.</sub>
 </p>
 
 - **No API key.** It runs the `claude` command that is already on your Mac, with your own sign-in.
-- **Out of the way.** One menu bar icon, no Dock icon. The buttons appear only for selected text.
+- **Out of the way.** One menu bar icon, no Dock icon. The buttons appear only when you press the hotkey.
 - **Your choice of apps.** Every app is off until you turn it on.
 - **Your rules.** Edit the instructions behind Polish and Rephrase, and pick Haiku, Sonnet or Opus.
 - **Native.** Swift and SwiftUI, light and dark mode, no third-party code.
@@ -34,7 +34,7 @@ Fixing a sentence with an AI assistant usually means copying it, switching to an
 ## Set up
 
 <p align="center">
-  <a href="docs/videos/setup.mp4"><img src="docs/videos/setup.gif" width="800" alt="Animation: WritePeek is installed in two ways, first as a download and then built from source in Terminal. It is added under System and App Protection Override with Chat set to Always, and turned on in the chat app"></a><br>
+  <a href="docs/videos/setup.mp4"><img src="docs/videos/setup.gif" width="800" alt="Animation: WritePeek is installed in two ways, first as a download and then built from source in Terminal. It is added under System and App Protection Override with Chat set to Always, and turned on in the chat app with the hotkey"></a><br>
   <sub>Both ways to install, on macOS 27.3, with the screens simplified. Click to open the full video.</sub>
 </p>
 
@@ -110,7 +110,7 @@ Press **Turn on**. You can also do this under **Settings → Apps**.
 
 ## Use it
 
-**1. Select text.** The buttons appear just below it. If they don't, press <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>C</kbd>.
+**1. Select text and press <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>C</kbd>.** The buttons appear just below it. To get them each time you select text, without the hotkey, choose **Always** under **Settings → General**.
 
 <p align="center">
   <picture>
@@ -147,7 +147,7 @@ Text that can't be edited, such as a web page, has no **Replace**.
 | <kbd>Return</kbd> | Replace |
 | <kbd>Esc</kbd> | Close |
 
-If the buttons came up by themselves, press the hotkey once before <kbd>P</kbd>, <kbd>R</kbd> or <kbd>Esc</kbd>. Until then, your keys still go to the app you are writing in.
+If you chose **Always** and the buttons came up by themselves, press the hotkey once before <kbd>P</kbd>, <kbd>R</kbd> or <kbd>Esc</kbd>. Until then, your keys still go to the app you are writing in.
 
 ### The menu bar icon
 
@@ -164,7 +164,7 @@ Click the pen to pause WritePeek, turn it on or off in the app in front, open Se
 
 | Setting | Choices |
 | --- | --- |
-| Show the buttons | Each time you select text, or only when you press the hotkey |
+| Show the buttons | Only when you press the hotkey (the default), or each time you select text |
 | Hotkey | Any letter or number with at least two of ⌘ ⇧ ⌥ ⌃ |
 | Claude model | Haiku (the default, and the fastest), Sonnet or Opus |
 | After I press a button | Show the result first, or replace the text right away |
@@ -205,6 +205,7 @@ sequenceDiagram
     participant WP as WritePeek
     participant CC as claude command
     You->>App: Select text
+    You->>WP: Press the hotkey
     WP->>App: Read the selection
     WP-->>You: Polish and Rephrase buttons
     WP->>CC: Start it early, with nothing sent

@@ -102,13 +102,13 @@ private func line(_ json: String) -> Data { Data((json + "\n").utf8) }
     store.removePersistentDomain(forName: name)
     defer { store.removePersistentDomain(forName: name) }
     let first = AppSettings(store: store)
-    #expect(first.always && first.showFirst && first.model == .haiku)
-    first.always = false
+    #expect(!first.always && first.showFirst && first.model == .haiku)
+    first.always = true
     first.model = .opus
     first.apps.chosen["x"] = false
     first.setRules("Be brief.", for: .rephrase)
     let second = AppSettings(store: store)
-    #expect(!second.always && second.model == .opus && !second.apps.isOn("x") && second.rules(for: .rephrase) == "Be brief.")
+    #expect(second.always && second.model == .opus && !second.apps.isOn("x") && second.rules(for: .rephrase) == "Be brief.")
     second.setRules("", for: .rephrase) // an emptied editor stays empty, while Claude gets the usual instructions
     #expect(second.text(for: .rephrase) == "" && second.rules(for: .rephrase) == RewriteKind.rephrase.defaultRules)
     second.setRules(RewriteKind.rephrase.defaultRules + "\n", for: .rephrase)
